@@ -69,6 +69,7 @@ iva*
 # Datos: esquema de la base de datos, importes, migraciones y copias de seguridad
 src/contabilidad_autonomo/facturas.py
 src/contabilidad_autonomo/copias.py
+src/contabilidad_autonomo/originales.py
 *migracion*
 *migrations*
 
