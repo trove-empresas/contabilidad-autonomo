@@ -109,6 +109,24 @@ cambia, se añade una nueva que la sustituye y se indica en ambas.
     escondido por los demás.
 - **Estado:** vigente (valor provisional, pendiente de calibrar).
 
+### Precisión 2026-12-25 — Datos que la IA no ha podido leer (issue #33)
+
+Decisiones de un agente, reversibles, en `extraccion.py`:
+
+- Un campo clave no leído, o leído con un formato que no se entiende, cuenta
+  como confianza 0, diga lo que diga la IA. No se deduce de los demás.
+- Si falta la **fecha, el total, la retención o un importe del desglose**, la
+  factura no se crea ni se guarda en la base de datos: se muestra lo leído para
+  que el usuario complete lo que falta. Que no haya retención es un dato («0»);
+  no poder leerla, no.
+- Si falta un **NIF, el número o el desglose de IVA entero**, la factura se crea
+  con ese dato vacío y queda pendiente.
+- La **moneda** se añade a los campos clave. Si no consta que son euros, la
+  factura no se crea: la app sumaría otra moneda como si fueran euros.
+- Una respuesta que no cumple el formato pedido se rechaza entera.
+- **Alternativa descartada:** permitir facturas sin fecha o sin total en la base
+  de datos. Obliga a cambiar el esquema y a que cada cálculo lo tenga en cuenta.
+
 ## 2026-09-24 — Tecnología: Python + SQLite + web local (FastAPI, Jinja, htmx)
 
 - **Decisión:** la app se construye en Python, con SQLite como base de datos

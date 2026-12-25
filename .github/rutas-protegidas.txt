@@ -32,6 +32,7 @@ casos_validados/
 
 # 1. Actuales
 src/contabilidad_autonomo/clasificacion_iva.py
+src/contabilidad_autonomo/extraccion.py
 src/contabilidad_autonomo/pendientes.py
 docs/casos_propuestos/
 src/contabilidad_autonomo/fiscal/
