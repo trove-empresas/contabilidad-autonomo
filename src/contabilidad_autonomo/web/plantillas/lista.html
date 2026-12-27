@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Facturas de {{ anio }}</title>
+  <link rel="stylesheet" href="/estaticos/estilo.css">
+</head>
+<body>
+<main>
+  <h1>Facturas de {{ anio }}</h1>
+
+  {% if anios %}
+  <nav aria-label="Año">
+    {% for a in anios %}
+    <a href="/?anio={{ a }}"{% if a == anio %} aria-current="page"{% endif %}>{{ a }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
+  {% if facturas %}
+  <div class="tabla">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Fecha</th>
+          <th scope="col">Tipo</th>
+          <th scope="col">Cliente o proveedor</th>
+          <th scope="col">Número</th>
+          <th scope="col" class="importe">Total</th>
+          <th scope="col">Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in facturas %}
+        <tr>
+          <td>{{ f.fecha | fecha_es }}</td>
+          <td>{{ f.tipo | capitalize }}</td>
+          <td>{{ (f | contraparte) or "Sin nombre" }}</td>
+          <td>{{ f.numero or "Sin número" }}</td>
+          <td class="importe">{{ f.total | euros }}</td>
+          <td><span class="estado {{ f.estado }}">{{ f.estado | capitalize }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">Las facturas pendientes no entran en ningún cálculo hasta que se confirmen.</p>
+  {% elif anios %}
+  <p>No hay facturas de {{ anio }}.</p>
+  {% else %}
+  <p>Todavía no hay ninguna factura guardada. Subirlas desde aquí aún no está disponible.</p>
+  {% endif %}
+</main>
+</body>
+</html>
