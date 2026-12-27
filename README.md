@@ -4,14 +4,39 @@ App local para que un autónomo en España gestione sus facturas, su IVA y su
 IRPF: sube facturas, extrae sus datos, las clasifica a efectos de IVA y
 prepara los resúmenes trimestrales (modelos 303 y 130).
 
-> **Estado:** en construcción. Todavía no hay interfaz ni app que abrir;
-> existe el núcleo (copias de seguridad, facturas y reglas de pendiente),
-> con sus pruebas.
+> **Estado:** en construcción. La app ya se puede abrir y muestra las facturas
+> guardadas, pero todavía no permite subirlas.
 
 - Visión y etapas: [`docs/producto.md`](docs/producto.md)
 - Decisiones: [`docs/decisiones.md`](docs/decisiones.md)
 - Tecnología: Python + SQLite + interfaz web local (FastAPI, Jinja, htmx).
   Ver [`docs/propuesta-tecnica.md`](docs/propuesta-tecnica.md).
+
+## Abrir la app
+
+Necesitas Python 3.11 o posterior. La primera vez, desde la carpeta del
+proyecto:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e .
+```
+
+Para abrirla, cada vez:
+
+```bash
+.venv/bin/contabilidad-autonomo
+```
+
+En Windows, los comandos son `py -m venv .venv`,
+`.venv\Scripts\pip install -e .` y `.venv\Scripts\contabilidad-autonomo`.
+
+Después entra en <http://127.0.0.1:8765> con el navegador. Solo se puede abrir
+desde tu propio equipo. Para cerrarla, pulsa Ctrl+C en la terminal. Si el
+puerto está ocupado, añade `--puerto` y otro número.
+
+Al abrirse, la app hace una copia de seguridad de la base de datos (como mucho
+una al día, y siempre antes de actualizar su estructura).
 
 ## Configurar la clave de API de Anthropic
 

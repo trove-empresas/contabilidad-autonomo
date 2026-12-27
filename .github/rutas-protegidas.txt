@@ -75,3 +75,4 @@ src/contabilidad_autonomo/copias.py
 # Seguridad: dependencias (cadena de suministro) y lo que se excluye del repositorio
 pyproject.toml
 .gitignore
+src/contabilidad_autonomo/web/seguridad.py

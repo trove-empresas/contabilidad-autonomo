@@ -220,6 +220,13 @@ def listar(con: sqlite3.Connection, anio: int, trimestre: int | None = None,
     return [_desde_fila(con, f) for f in con.execute(sql, args).fetchall()]
 
 
+def anios_con_facturas(con: sqlite3.Connection) -> list[int]:
+    """Años que tienen alguna factura, del más reciente al más antiguo."""
+    filas = con.execute(
+        "SELECT DISTINCT substr(fecha, 1, 4) AS anio FROM facturas ORDER BY anio DESC")
+    return [int(anio) for (anio,) in filas]
+
+
 def cambiar_estado(con: sqlite3.Connection, id_: int, estado: str) -> None:
     if estado not in _ESTADOS:
         raise ValueError(f"Estado desconocido: {estado!r}")
