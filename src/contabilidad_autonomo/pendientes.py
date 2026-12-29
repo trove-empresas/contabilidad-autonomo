@@ -108,7 +108,7 @@ def _contraparte_nif(f: Factura) -> str:
     return (f.receptor_nif if f.tipo == EMITIDA else f.emisor_nif).strip().upper()
 
 
-def _campos_ausentes(f: Factura) -> list[str]:
+def campos_ausentes(f: Factura) -> list[str]:
     ausentes = []
     for nombre, valor in (
         ("NIF del emisor", f.emisor_nif),
@@ -166,7 +166,7 @@ def motivos_pendiente(
         if nif.strip() and not nif_valido(nif):
             motivos.append(f"NIF del {etiqueta} no supera la comprobación de control")
 
-    ausentes = _campos_ausentes(f)
+    ausentes = campos_ausentes(f)
     if ausentes:
         motivos.append("falta: " + ", ".join(ausentes))
 

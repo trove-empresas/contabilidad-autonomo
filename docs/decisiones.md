@@ -79,6 +79,27 @@ cambia, se añade una nueva que la sustituye y se indica en ambas.
     autónomo; se deja para una versión posterior.
 - **Estado:** vigente.
 
+## 2026-12-29 — Corregir y confirmar facturas (issue #42, propuesta de un agente)
+
+- **Decisión:** en `revision.py`:
+  - Una factura nueva entra confirmada solo si no incumple ninguna regla de
+    `pendientes.py`; si no, queda pendiente con sus motivos.
+  - No se puede confirmar si falta un campo clave. Los demás motivos (importes
+    que no cuadran, NIF dudoso, confianza baja) avisan, pero no lo impiden.
+  - Corregir una factura la deja siempre pendiente, también si ya estaba
+    confirmada: sale de los cálculos hasta que se vuelva a confirmar.
+  - Cada corrección guarda el valor anterior y el nuevo, con fecha y hora.
+  - El historial va en una tabla propia (`correcciones`), creada con la primera
+    corrección y no como migración numerada: la versión 2 del esquema ya la usa
+    la PR #28, y dos «versión 2» distintas serían incompatibles.
+- **Motivo:** principio 2 de `CLAUDE.md` y no perder nunca lo que se leyó.
+- **Alternativas descartadas:**
+  - Que la factura corregida siga confirmada: un error al corregir entraría en
+    los cálculos sin que nadie lo revise.
+  - Impedir confirmar si no cuadran los importes: hay facturas reales mal
+    redondeadas, y la última palabra es del usuario.
+- **Estado:** vigente hasta que Gonzalo la revise.
+
 ## 2026-09-24 — Umbral de confianza inicial: 0,90, configurable
 
 - **Decisión:** cada factura tiene una confianza entre 0 y 1, igual a la
