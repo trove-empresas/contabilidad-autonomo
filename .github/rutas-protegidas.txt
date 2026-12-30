@@ -21,6 +21,9 @@ casos_validados/
 
 # --- Propias de contabilidad-autonomo ---
 
+# Lee la clave de la IA y el umbral de confianza
+src/contabilidad_autonomo/configuracion.py
+
 # Reglas y cálculos fiscales (issue #23). Tres capas:
 #   1. Archivos actuales, por ruta exacta (no dependen de ningún patrón).
 #   2. Patrones por nombre para archivos futuros. «*» cruza «/» y no distingue

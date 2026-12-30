@@ -53,6 +53,11 @@ el archivo del repositorio no basta: queda en el historial.
 | `ANTHROPIC_API_KEY` | Clave de API de Anthropic. Obligatoria. | — |
 | `UMBRAL_CONFIANZA` | Confianza mínima (0 a 1) para que una factura entre en los cálculos sin que la confirmes. | `0.90` |
 
+Si una de estas variables ya está definida en tu sistema, manda la del sistema.
+Escribe una variable por línea y los comentarios en una línea aparte. Si una
+línea está mal escrita, la app no la ignora: da un error con el número de línea,
+sin mostrar su contenido.
+
 ## Dónde quedan tus datos
 
 Todo se guarda en la carpeta `datos/` (base de datos, facturas subidas y

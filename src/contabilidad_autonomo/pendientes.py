@@ -32,12 +32,12 @@ Límites conocidos (se anotan para que no sorprendan):
 
 from __future__ import annotations
 
-import os
 import re
 import sqlite3
 from collections.abc import Iterable
 from decimal import Decimal, InvalidOperation
 
+from contabilidad_autonomo import configuracion
 from contabilidad_autonomo.clasificacion_iva import ESPECIALES
 from contabilidad_autonomo.facturas import (
     CONFIRMADA,
@@ -61,18 +61,21 @@ def umbral_confianza(entorno: dict[str, str] | None = None) -> Decimal:
     """Lee ``UMBRAL_CONFIANZA`` (entre 0 y 1); si falta, 0,90.
 
     Un valor ilegible o fuera de rango es un error, no se ignora: un umbral
-    mal escrito no debe relajar la comprobación sin avisar.
+    mal escrito no debe relajar la comprobación sin avisar. El error no muestra
+    el valor: podría ser la clave de la IA, pegada en la línea equivocada.
+
+    Sin ``entorno`` se usa la configuración de la app (``.env`` y sistema).
     """
-    entorno = os.environ if entorno is None else entorno
+    entorno = configuracion.cargar() if entorno is None else entorno
     bruto = entorno.get("UMBRAL_CONFIANZA", "").strip()
     if not bruto:
         return UMBRAL_POR_DEFECTO
     try:
         valor = Decimal(bruto)
     except InvalidOperation:
-        raise ValueError(f"UMBRAL_CONFIANZA no es un número: {bruto!r}") from None
+        raise ValueError("UMBRAL_CONFIANZA no es un número (ejemplo: 0.90)") from None
     if not valor.is_finite() or not (Decimal(0) <= valor <= Decimal(1)):
-        raise ValueError(f"UMBRAL_CONFIANZA debe estar entre 0 y 1: {bruto!r}")
+        raise ValueError("UMBRAL_CONFIANZA debe estar entre 0 y 1")
     return valor
 
 
