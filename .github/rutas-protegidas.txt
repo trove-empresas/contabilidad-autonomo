@@ -18,6 +18,8 @@ casos_validados/
 *credencial*
 *.pem
 *.key
+# Usa la clave de la IA y envía las facturas fuera del equipo
+src/contabilidad_autonomo/lectura_ia.py
 
 # --- Propias de contabilidad-autonomo ---
 

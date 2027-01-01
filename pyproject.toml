@@ -12,6 +12,13 @@ requires-python = ">=3.11"
 dev = [
     "pytest>=8",
     "pytest-playwright>=0.5",
+    "contabilidad-autonomo[ia]",
+]
+# Lectura de facturas con la IA (lectura_ia.py)
+ia = [
+    "anthropic>=2.25,<3",
+    "pillow>=11",
+    "pillow-heif>=0.20",
 ]
 
 [tool.setuptools.packages.find]

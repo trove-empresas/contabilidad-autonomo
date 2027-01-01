@@ -59,6 +59,20 @@ cambia, se añade una nueva que la sustituye y se indica en ambas.
   - Sin copia en v1: riesgo demasiado alto para datos fiscales.
 - **Estado:** vigente.
 
+## 2027-01-01 — Cómo se envía cada formato a la IA (issue #48, propuesta de un agente)
+
+Concreta «Formatos de factura admitidos en v1». Reversible; en `lectura_ia.py`:
+
+- El **PDF se envía entero**, tenga texto o sea escaneado: la API lee a la vez
+  el texto y la imagen de cada página. Así no hace falta extraer el texto en el
+  equipo, y se conserva la disposición de la factura.
+- Las **fotos se envían como JPEG**, enderezadas y con 2576 px de lado como
+  máximo, que es lo que usa el modelo. La API no admite HEIC ni lee el giro que
+  guarda el móvil. El original guardado en `datos/` no cambia.
+- El modelo elegido (`MODELO`, en ese archivo) exige que Anthropic conserve los datos
+  enviados durante 30 días.
+- **Estado:** propuesta, pendiente de Gonzalo.
+
 ## 2026-09-24 — Formatos de factura admitidos en v1
 
 - **Decisión:** v1 admite:
